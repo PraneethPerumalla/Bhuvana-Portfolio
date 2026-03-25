@@ -1,0 +1,189 @@
+@import "./theme.scss";
+
+.ai-reviews {
+  width: 100vw;
+  min-height: 100vh;
+
+  .ai-reviews-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 0 40px;
+  }
+
+  .ai-achievements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    padding: 60px 0 100px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .ai-achievement-row {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    width: 100%;
+
+    &.ai-row-reverse {
+      flex-direction: row-reverse;
+    }
+
+    @media (max-width: 991px) {
+      flex-direction: column !important;
+      gap: 30px;
+    }
+  }
+
+  .ai-achievement-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    z-index: 2;
+
+    .ai-achievement-via {
+      color: $themeColor4;
+      font-size: 14px;
+      font-family: 'SF Mono', "Fira Code", monospace;
+      margin-bottom: 20px;
+    }
+
+    .ai-achievement-title {
+      font-size: clamp(24px, 5vw, 28px);
+      font-weight: 700;
+      color: $themeColor3;
+      margin-bottom: 20px;
+    }
+
+    .ai-achievement-description {
+      background-color: $themeColor2;
+      padding: 25px;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+      margin-bottom: 25px;
+      width: 120%;
+      position: relative;
+      
+      p {
+        color: $themeColor4;
+        font-size: 16px;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      @media (max-width: 991px) {
+        width: 100%;
+      }
+    }
+
+    .ai-row-reverse & {
+      text-align: right;
+      align-items: flex-end;
+
+      .ai-achievement-description {
+        margin-left: -20%;
+        margin-right: 0;
+
+        @media (max-width: 991px) {
+          margin-left: 0;
+        }
+      }
+
+      .ai-achievement-tags {
+        justify-content: flex-end;
+      }
+    }
+
+    .ai-achievement-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 20px;
+      list-style: none;
+      padding: 0;
+
+      .ai-achievement-tag {
+        color: $themeColor4;
+        font-size: 13px;
+        font-family: 'SF Mono', "Fira Code", monospace;
+      }
+    }
+
+    .ai-achievement-link {
+        color: $themeColor4;
+        text-decoration: none;
+        font-size: 18px;
+        &:hover {
+            color: $themeColor3;
+        }
+    }
+  }
+
+  .ai-achievement-image-container {
+    flex: 1.2;
+    z-index: 1;
+    width: 100%;
+
+    .ai-browser-frame {
+      background: #112240;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -15px rgba(2, 12, 27, 0.5);
+      transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px -15px rgba(2, 12, 27, 0.7);
+      }
+
+      .ai-browser-header {
+        background: #1d2d50;
+        padding: 10px 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .ai-browser-dots {
+          display: flex;
+          gap: 6px;
+          span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+          }
+          .ai-dot-red { background: #ff5f56; }
+          .ai-dot-yellow { background: #ffbd2e; }
+          .ai-dot-green { background: #27c93f; }
+        }
+
+        .ai-browser-address {
+          flex: 1;
+          background: #0a192f;
+          color: #8892b0;
+          font-size: 11px;
+          padding: 4px 10px;
+          border-radius: 4px;
+          text-align: center;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+      }
+
+      .ai-achievement-img {
+        width: 100%;
+        display: block;
+        filter: grayscale(20%);
+        transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+
+        &:hover {
+            filter: grayscale(0%);
+        }
+      }
+    }
+  }
+}
