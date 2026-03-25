@@ -1,27 +1,28 @@
-import { useEffect } from 'react'
-import { useDencrypt } from "use-dencrypt-effect";
+import { useEffect, useState } from "react";
 
-const DecryptText = ({
-    values = ['Empty'],
-    delay = 5000
-}) => {
-  const { result, dencrypt } = useDencrypt();
+export default function DecryptText({ values = ["Developer", "Designer", "Engineer"] }) {
+  const [text, setText] = useState("");
+  const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    let i = 1;
+    const word = values[index];
+    if (!word) return;
+    let i = 0;
 
-    const action = setInterval(() => {
-      dencrypt(values[i]);
+    const interval = setInterval(() => {
+      setText(word.slice(0, i));
+      i++;
 
-      i = i === values.length - 1 ? 0 : i + 1;
-    }, delay);
+      if (i > word.length) {
+        clearInterval(interval);
+        setTimeout(() => {
+          setIndex((prev) => (prev + 1) % values.length);
+        }, 1000);
+      }
+    }, 100);
 
-    return () => clearInterval(action);
-  }, []);
+    return () => clearInterval(interval);
+  }, [index, values]);
 
-  return <>{result || values[0]}</>;
-};
-
-DecryptText.propTypes = {}
-
-export default DecryptText
+  return <>{text}</>;
+}
